@@ -232,7 +232,6 @@ Always try to collect name, email and phone number. If the user declines one, mo
     teaserPersist: false,
     teaserOnce: false,
     agentWhatsApp: '+447730569891',
-    quickReplies: ['Sell a property', 'Let a property', 'Find a property'],
     logoUrl: 'https://beocrhhfqsvyrkdajjys.supabase.co/storage/v1/object/public/agent-assets/avenue-estates.jpeg',
     fabIcon: 'bubble',
     logoPulse: true,
