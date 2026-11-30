@@ -32,6 +32,7 @@
   var _teaserPersist = false;  // desktop-only: teaser stays visible permanently
   var _isChromeIOS   = /CriOS/i.test(navigator.userAgent);
   var _fabLogoUrl      = '';   // set when config provides a logoUrl for classic FAB
+  var _fabSolidBubble  = false; // fabIcon 'bubble': solid black circle + white icon, forced past host/injected CSS
   var _fabBrandColour  = '';   // brand colour used for the logo FAB inset ring
   var _brandColour     = '';   // brand colour from config — set for all widget styles
   var _fabLogoDiv      = null; // div wrapper used to cleanly clip the logo to a circle
@@ -318,6 +319,11 @@
     cursor:    'pointer',
   });
 
+  function _fabBg(colour) {
+    if (_fabSolidBubble) fab.style.setProperty('background', colour, 'important');
+    else fab.style.background = colour;
+  }
+
   function _setArmsOpen(deg) {
     if (_isClassic) return;
     fabArmLeft.style.animation  = 'none';
@@ -356,15 +362,15 @@
       fab.style.backgroundImage    = '';
       fab.style.backgroundSize     = '';
       fab.style.backgroundPosition = '';
-      fab.style.background         = '#151515';
+      _fabBg(_fabSolidBubble ? '#000000' : '#151515');
       fab.style.border             = '1px solid rgba(255,255,255,0.06)';
       fab.style.boxShadow          = '';
       fab.style.display            = 'flex';
       fab.style.alignItems         = 'center';
       fab.style.justifyContent     = 'center';
       fab.innerHTML =
-        '<svg width="26" height="26" viewBox="0 0 28 28" fill="none">' +
-        '<path d="M6 2H22Q26 2 26 6V17Q26 21 22 21H11L5 27L6 21Q2 21 2 17V6Q2 2 6 2Z" fill="rgba(255,255,255,0.88)"/>' +
+        '<svg width="' + (_fabSolidBubble ? 36 : 26) + '" height="' + (_fabSolidBubble ? 36 : 26) + '" viewBox="0 0 28 28" fill="none">' +
+        '<path d="M6 2H22Q26 2 26 6V17Q26 21 22 21H11L5 27L6 21Q2 21 2 17V6Q2 2 6 2Z" fill="' + (_fabSolidBubble ? '#ffffff' : 'rgba(255,255,255,0.88)') + '"/>' +
         '</svg>';
     }
   }
@@ -392,7 +398,7 @@
       } else {
         fab.style.animationPlayState = 'paused';
         fab.style.transform  = 'scale(1.06)';
-        fab.style.background = '#2a2a2a';
+        _fabBg('#2a2a2a');
         fab.style.boxShadow  = '0 6px 24px rgba(0,0,0,0.45)';
       }
       return;
@@ -421,7 +427,7 @@
         fab.style.transform          = '';
         fab.style.boxShadow          = '';
         fab.style.animationPlayState = 'running';
-        fab.style.background         = '#151515';
+        _fabBg(_fabSolidBubble ? '#000000' : '#151515');
       }
       return;
     }
@@ -1217,6 +1223,7 @@
         _widgetStyle  = widgetStyleArg || d.widgetStyle || 'classic';
         _isClassic    = _widgetStyle === 'classic';
         _brandColour  = d.brandColour || '';
+        if (_isClassic) _fabSolidBubble = d.fabIcon === 'bubble';
         if (_isClassic) buildClassicFab(d.fabIcon === 'bubble' ? '' : (d.logoUrl || ''), d.brandColour || '', d.logoPulse || false, d.logoGlowColour || '', d.logoPadding || 0, d.logoPulseGlow !== false);
         applyFabPosition(d.widgetPosition || 'bottom-right', d.widgetOffsetX, d.widgetOffsetY);
         applyMobileScale();
