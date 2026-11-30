@@ -1217,7 +1217,7 @@
         _widgetStyle  = widgetStyleArg || d.widgetStyle || 'classic';
         _isClassic    = _widgetStyle === 'classic';
         _brandColour  = d.brandColour || '';
-        if (_isClassic) buildClassicFab(d.logoUrl || '', d.brandColour || '', d.logoPulse || false, d.logoGlowColour || '', d.logoPadding || 0, d.logoPulseGlow !== false);
+        if (_isClassic) buildClassicFab(d.fabIcon === 'bubble' ? '' : (d.logoUrl || ''), d.brandColour || '', d.logoPulse || false, d.logoGlowColour || '', d.logoPadding || 0, d.logoPulseGlow !== false);
         applyFabPosition(d.widgetPosition || 'bottom-right', d.widgetOffsetX, d.widgetOffsetY);
         applyMobileScale();
         applyColor();

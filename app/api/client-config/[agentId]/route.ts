@@ -27,6 +27,7 @@ export async function GET(
     widgetTheme:    data?.widget_theme     ?? staticConfig.widgetTheme     ?? 'dark',
     teaserPersist:  staticConfig.teaserPersist ?? data?.teaser_persist ?? false,
     logoUrl:             staticConfig.logoUrl             ?? null,
+    fabIcon:             staticConfig.fabIcon             ?? null,
     headerImageUrl:      staticConfig.headerImageUrl      ?? null,
     agentTitle:          staticConfig.agentTitle          ?? null,
     showOnlineIndicator: staticConfig.showOnlineIndicator ?? true,
