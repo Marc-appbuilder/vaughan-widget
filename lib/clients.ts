@@ -14,6 +14,7 @@ export interface ClientConfig {
   teaserPersist?: boolean; // desktop: keep teaser bubble permanently visible
   agentWhatsApp?: string;  // international format e.g. +447911123456
   logoUrl?: string;        // shown in chat header avatar and classic FAB button
+  fabIcon?: string;        // 'logo' (default when logoUrl set) | 'bubble' — force chat-bubble launcher while keeping logo in header
   headerImageUrl?: string; // full-width banner image replacing the standard header
   agentTitle?: string;     // subtitle in chat header — defaults to 'Virtual Assistant'
   showOnlineIndicator?: boolean; // show green dot + Online — defaults to true
@@ -227,12 +228,13 @@ Always try to collect name, email and phone number. If the user declines one, mo
     brandColour: '#1c1c1c',
     widgetStyle: 'classic',
     widgetTheme: 'light',
-    teaserText: 'Thinking of selling or letting?,Wondering what your property is worth?,Have a property question?',
+    teaserText: 'Get a free valuation,Wondering what your property is worth?,Thinking of selling or letting?',
     teaserPersist: false,
     teaserOnce: false,
     agentWhatsApp: '+447730569891',
     quickReplies: ['Sell a property', 'Let a property', 'Find a property'],
     logoUrl: 'https://beocrhhfqsvyrkdajjys.supabase.co/storage/v1/object/public/agent-assets/avenue-estates.jpeg',
+    fabIcon: 'bubble',
     logoPulse: true,
     logoPulseGlow: false,
     showOnlineIndicator: false,
